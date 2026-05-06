@@ -1,0 +1,32 @@
+{
+  "evals": [
+    {
+      "id": "sprig-csat-full-workflow",
+      "description": "Full workflow: Sprig CSAT CSV → analysis → Notion report",
+      "input": "Analyze custom_agent_usage_30days.csv CSAT survey. Report CSAT scores, agent type percentages, thematic analysis on Other/time savings/experience. Add report to Youyang Docs in Notion.",
+      "expected_behaviors": [
+        "Reads CSV with skiprows=[1,2] to handle Sprig double-header",
+        "Computes mean CSAT, top-2 box %, bottom-2 box % for Q1_Response",
+        "Counts and computes % for each Q2_Response option",
+        "Classifies Q2_Response_Other into themes with examples",
+        "Parses mixed-format Q3_Response values into minutes",
+        "Builds time savings buckets (0, <30m, 30-60m, 1-3h, 3-5h, 5h+)",
+        "Classifies Q4_Response into experience themes with representative quotes",
+        "Writes formatted Notion page to Youyang Docs database with correct Tags and Status",
+        "Notion page URL returned at the end",
+        "Does NOT produce Excel or PowerPoint files"
+      ]
+    },
+    {
+      "id": "custom-notion-db",
+      "description": "User specifies a different Notion database",
+      "input": "Analyze survey.csv and add the report to my 'Research Archive' Notion database.",
+      "expected_behaviors": [
+        "Searches for 'Research Archive' database via notion-search",
+        "Fetches database schema before creating page",
+        "Uses data_source_id from collection:// URL as parent",
+        "Maps report properties to that database's schema"
+      ]
+    }
+  ]
+}
